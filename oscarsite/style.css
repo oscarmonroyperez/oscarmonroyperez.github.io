@@ -1,0 +1,382 @@
+/* =========================================================
+   THEME VARIABLES — LIGHT (default)
+   ========================================================= */
+:root {
+  --bg:           #EBE2CC;
+  --fg:           #5C7057;
+  --fg-muted:     #777;
+  --fg-soft:      #444;
+  --fg-faint:     #999;
+  --rule:         #e6e3de;
+  --rule-soft:    #d8d2c8;
+  --link-border:  #cfcac2;
+  --abstract-bg:  #f5f3ef;
+  --bullet:       #bbb;
+  --status-border:#d8d2c8;
+  --hidden-link:  #c9c4bc;
+  --toggle-bg:    #f0ede7;
+  --toggle-fg:    #555;
+}
+
+/* =========================================================
+   THEME VARIABLES — DARK
+   ========================================================= */
+[data-theme="dark"] {
+  --bg:           #421454;
+  --fg:           #FF7171;
+  --fg-muted:     #9a968f;
+  --fg-soft:      #c8c4bc;
+  --fg-faint:     #7a766f;
+  --rule:         #2c2a26;
+  --rule-soft:    #3a3833;
+  --link-border:  #4a463f;
+  --abstract-bg:  #1e1c19;
+  --bullet:       #5a564f;
+  --status-border:#3f3b35;
+  --hidden-link:  #3a3833;
+  --toggle-bg:    #232120;
+  --toggle-fg:    #c8c4bc;
+}
+
+/* =========================================================
+   RESET & BASE
+   ========================================================= */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: Georgia, 'Iowan Old Style', 'Times New Roman', serif;
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--fg);
+  background: var(--bg);
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 5rem 1.5rem 4rem;
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+/* =========================================================
+   TYPOGRAPHY
+   ========================================================= */
+h1 {
+  font-size: 2.6rem;
+  font-weight: normal;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.3rem;
+}
+
+h2 {
+  font-size: 1.15rem;
+  font-weight: normal;
+  font-variant: small-caps;
+  letter-spacing: 0.06em;
+  color: var(--fg-soft);
+  margin: 4rem 0 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 0 0 0.25rem;
+}
+
+p { margin: 0 0 1.1rem; }
+
+a {
+  color: var(--fg);
+  text-decoration: none;
+  border-bottom: 1px solid var(--link-border);
+  transition: border-color 0.2s;
+}
+
+a:hover { border-bottom-color: var(--fg); }
+
+em { font-style: italic; }
+strong { font-weight: 600; }
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+header { margin-bottom: 2.5rem; }
+
+.subtitle {
+  font-size: 0.95rem;
+  color: var(--fg-muted);
+  letter-spacing: 0.02em;
+  margin: 0;
+}
+
+/* =========================================================
+   META BLOCKS
+   ========================================================= */
+.meta-block {
+  font-size: 0.95rem;
+  color: var(--fg-soft);
+}
+
+.entry-label {
+  font-size: 0.78rem;
+  font-variant: small-caps;
+  letter-spacing: 0.08em;
+  color: var(--fg-faint);
+  margin: 0 0 0.3rem;
+}
+
+.entry-meta {
+  font-size: 0.88rem;
+  color: var(--fg-muted);
+  margin: 0 0 0.6rem;
+}
+
+.status {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-variant: small-caps;
+  letter-spacing: 0.08em;
+  padding: 0.05em 0.5em;
+  border: 1px solid var(--status-border);
+  border-radius: 3px;
+  color: var(--fg-muted);
+}
+
+/* =========================================================
+   ENTRIES
+   ========================================================= */
+.entry {
+  margin-bottom: 2.2rem;
+  padding-bottom: 0.4rem;
+}
+
+/* =========================================================
+   DETAILS / ABSTRACT
+   ========================================================= */
+details { margin-top: 0.4rem; }
+
+summary {
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: var(--fg-muted);
+  letter-spacing: 0.03em;
+  list-style: none;
+  user-select: none;
+  padding: 0.15rem 0;
+}
+
+summary::-webkit-details-marker { display: none; }
+
+summary::before {
+  content: '+ ';
+  display: inline-block;
+  width: 1.1em;
+  color: var(--fg-faint);
+}
+
+details[open] > summary::before { content: '– '; }
+
+summary:hover { color: var(--fg); }
+
+.abstract {
+  margin-top: 0.7rem;
+  padding: 1rem 1.2rem;
+  background: var(--abstract-bg);
+  border-left: 2px solid var(--rule-soft);
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--fg-soft);
+}
+
+.abstract p:last-child { margin-bottom: 0; }
+
+/* =========================================================
+   LISTS
+   ========================================================= */
+.plain-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+}
+
+.plain-list li {
+  padding: 0.15rem 0 0.15rem 1rem;
+  position: relative;
+  font-size: 0.95rem;
+  color: var(--fg-soft);
+}
+
+.plain-list li::before {
+  content: '–';
+  position: absolute;
+  left: 0;
+  color: var(--bullet);
+}
+
+/* =========================================================
+   HIDDEN MUSIC LINK
+   ========================================================= */
+.music-link {
+  margin-top: 2rem;
+  text-align: right;
+}
+
+.music-link a {
+  font-size: 0.9rem;
+  color: var(--hidden-link);
+  border: none;
+  opacity: 0.5;
+  transition: opacity 0.25s, color 0.25s;
+  user-select: none;
+}
+
+.music-link a:hover {
+  opacity: 1;
+  color: var(--fg);
+}
+
+/* =========================================================
+   THEME TOGGLE
+   ========================================================= */
+.theme-toggle {
+  position: fixed;
+  top: 1.2rem;
+  right: 1.2rem;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  border: 1px solid var(--rule);
+  background: var(--toggle-bg);
+  color: var(--toggle-fg);
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.25s, color 0.25s, border-color 0.25s, transform 0.2s;
+  z-index: 100;
+}
+
+.theme-toggle:hover { transform: scale(1.05); }
+
+/* Show sun in dark mode, moon in light mode */
+.theme-toggle .icon-sun  { display: none; }
+.theme-toggle .icon-moon { display: inline; }
+[data-theme="dark"] .theme-toggle .icon-sun  { display: inline; }
+[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+footer {
+  margin-top: 5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.85rem;
+  color: var(--fg-faint);
+}
+
+footer a {
+  color: var(--fg-muted);
+  border-bottom-color: var(--rule);
+}
+
+/* =========================================================
+   IMAGES
+   ========================================================= */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+figure { margin: 1.5rem 0; }
+
+figcaption {
+  font-size: 0.85rem;
+  color: var(--fg-faint);
+  margin-top: 0.5rem;
+  text-align: center;
+}
+
+/* =========================================================
+   MUSIC PAGE
+   ========================================================= */
+.music-page .entry h3 { margin-bottom: 0.5rem; }
+
+.music-page iframe {
+  display: block;
+  margin-top: 0.5rem;
+  background: var(--abstract-bg);
+  border-radius: 4px;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 600px) {
+  body {
+    padding: 3rem 1.2rem 3rem;
+    font-size: 16px;
+  }
+  h1 { font-size: 2rem; }
+  h2 { margin-top: 3rem; }
+  .theme-toggle { top: 0.8rem; right: 0.8rem; width: 2.1rem; height: 2.1rem; }
+}
+
+/* =========================================================
+   PRINT
+   ========================================================= */
+@media print {
+  body { background: #fff; color: #000; max-width: 100%; padding: 0; }
+  a { border-bottom: none; color: #000; }
+  .music-link,
+  .theme-toggle { display: none; }
+  details { display: block; }
+  details > summary { display: none; }
+  .abstract { background: none; border-left: 1px solid #ccc; }
+  footer { border-top: 1px solid #ccc; }
+}
+
+/* =========================================================
+   HEADER WITH AVATAR
+   ========================================================= */
+.site-header {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  margin-bottom: 2.5rem;
+}
+
+.avatar {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid var(--rule);
+  background: var(--abstract-bg);
+  transition: border-color 0.25s;
+}
+
+.site-header .header-text {
+  min-width: 0;   /* allows long names to wrap instead of overflowing */
+}
+
+.site-header h1 {
+  margin: 0 0 0.2rem;
+}
+
+.site-header .subtitle {
+  margin: 0;
+}
+
+/* Small screens: shrink the avatar a little */
+@media (max-width: 600px) {
+  .avatar { width: 56px; height: 56px; }
+  .site-header { gap: 0.9rem; }
+}

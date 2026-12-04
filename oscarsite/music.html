@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Music — Your Name</title>
+  <meta name="robots" content="noindex, nofollow">   <!-- keep it out of search engines -->
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="music-page">
+
+  <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+    <span class="icon-sun">☀</span>
+    <span class="icon-moon">☾</span>
+  </button>
+
+  <header>
+    <h1>Music</h1>
+    <p class="subtitle">Songs and noise made outside the seminar room.</p>
+  </header>
+
+  <section>
+    <p>
+      When I am not writing or reading, I am making music. 
+    </p>
+	  <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/artist/4QuM98An5mdo0m6nfwvyUv?utm_source=generator&theme=0&si=0a7b180723ca41eb" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+  </section>
+
+  <section id="tracks">
+    <h2>Listen</h2>
+
+    <!-- EXAMPLE 1: NLP -->
+    <div class="entry">
+      <h3>No le pidas</h3>
+      <p class="entry-meta">2024 · Single</p>
+		<iframe allow="autoplay *; encrypted-media *;" frameborder="0" height="150" style="width:100%;max-width:660px;overflow:hidden;background:transparent;" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/gb/album/no-le-pidas/1729590628?i=1729590767"></iframe>
+    </div>
+
+    <!-- EXAMPLE 2: Piedra -->
+    <div class="entry">
+      <h3>Piedra</h3>
+      <p class="entry-meta">2024 · Single</p>
+      <iframe allow="autoplay *; encrypted-media *;" frameborder="0" height="150" style="width:100%;max-width:660px;overflow:hidden;background:transparent;" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/gb/album/piedra/1746210195?i=1746210349"></iframe>
+    </div>
+
+    <!-- EXAMPLE 3: Spotify (album/playlist) -->
+    <div class="entry">
+      <h3>Uno – EP</h3>
+      <p class="entry-meta">Year</p>
+      <iframe allow="autoplay *; encrypted-media *;" frameborder="0" height="450" style="width:100%;max-width:660px;overflow:hidden;background:transparent;" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/gb/album/uno-ep/1708440425"></iframe>
+    </div>
+
+    <!-- Or a plain link list, if you prefer -->
+    <div class="entry">
+      <h3>Elsewhere</h3>
+      <ul class="plain-list">
+        <li><a href="https://open.spotify.com/intl-es/artist/4QuM98An5mdo0m6nfwvyUv?si=eGIT4v2VToWVc82nOSEjDg">Spotify</a></li>
+		  <li><a href="https://music.apple.com/gb/artist/%C3%B3scar-monroy/1535014019">Apple Music</a></li>
+		  <li><a href="http://www.youtube.com/channel/UC8umdxs-i8AvdJUFAofepYQ">YouTube</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <p><a href="index.html">← Back</a></p>
+  </footer>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById('theme-toggle');
+      const saved = localStorage.getItem('theme');
+      if (saved) root.setAttribute('data-theme', saved);
+      else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)
+        root.setAttribute('data-theme', 'dark');
+      btn.addEventListener('click', () => {
+        const current = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', current);
+        localStorage.setItem('theme', current);
+      });
+    })();
+  </script>
+</body>
+</html>
